@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-base: #111111;
+  --color-surface: #1a1a1a;
+  --color-surface-2: #242424;
+  --color-ink: #f3f3f3;
+  --color-ink-soft: #9a9a9a;
+  --color-line: #2f2f2f;
+  --color-line-strong: #444444;
+  --color-signal: #5ee6a0;
+  --color-signal-soft: #173527;
+  --color-amber: #eb6a7a;
+  --color-amber-soft: #3a1a1f;
+  --color-alarm: #dc3c4d;
+  --color-male: #5ee6a0;
+  --color-female: #dc3c4d;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--color-base);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 85% -10%, rgba(94, 230, 160, 0.08), transparent 70%),
+    linear-gradient(rgba(94, 230, 160, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 230, 160, 0.025) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+@keyframes ping-soft { 0% { transform: scale(1); opacity: .7 } 100% { transform: scale(2.8); opacity: 0 } }
+.pulse::after {
+  content: ""; position: absolute; inset: 0; border-radius: 9999px; background: currentColor;
+  animation: ping-soft 1.8s ease-out infinite;
+}
+@keyframes live-blink { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
+.live-blink { animation: live-blink 1.4s ease-in-out infinite; }
+
+.panel-glow {
+  box-shadow: 0 0 0 1px rgba(94, 230, 160, 0.06), 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse::after { animation: none; }
+  .live-blink { animation: none; }
+}
