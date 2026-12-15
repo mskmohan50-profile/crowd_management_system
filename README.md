@@ -85,19 +85,6 @@ Socket.IO events:
 
 Swagger reference: `https://hiring-dev.internal.kloudspot.com/api-docs/`
 
-## Deploy (Vercel)
-
-1. Import the repo into Vercel.
-2. Framework: **Vite**
-3. Build command: `npm run build`
-4. Output directory: `dist`
-5. Add env vars:
-   - `VITE_API_BASE=https://hiring-dev.internal.kloudspot.com`
-   - `VITE_USE_MOCK=false`
-6. Deploy.
-
-`vercel.json` is included for SPA routing. Netlify `_redirects` is also included in `public/`.
-
 ## Notes
 
 - The app auto-resolves `siteId` from `/api/sites` after login (or lazily for existing sessions) because analytics endpoints require it.
